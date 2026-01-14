@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blooming Lily</title>
+    <title>Blooming Lily Bouquet</title>
     <style>
         /* Reset and base styles */
         * {
@@ -13,8 +13,8 @@
         }
 
         body {
-            /* Soft pastel background for elegance */
-            background: linear-gradient(135deg, #e8f4f8 0%, #f5e6e8 100%);
+            /* Elegant soft pastel background */
+            background: linear-gradient(135deg, #f0e6ff 0%, #e6f7ff 100%);
             font-family: Arial, sans-serif;
             overflow: hidden;
             display: flex;
@@ -24,9 +24,9 @@
         }
 
         /* Container for the SVG to make it responsive */
-        .flower-container {
+        .bouquet-container {
             width: 100%;
-            max-width: 600px;
+            max-width: 800px;
             height: auto;
             display: flex;
             justify-content: center;
@@ -37,8 +37,8 @@
         svg {
             width: 100%;
             height: auto;
-            max-height: 80vh;
-            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); /* Subtle glow effect */
+            max-height: 90vh;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)); /* Subtle glow effect */
         }
 
         /* Initial states for animation */
@@ -61,51 +61,100 @@
             transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
         }
 
-        /* Floating animation for the whole flower once bloomed */
+        /* Floating animation for the whole bouquet once bloomed */
         .floating {
-            animation: float 4s ease-in-out infinite;
+            animation: float 5s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-15px); }
         }
 
         /* Responsive adjustments */
         @media (max-width: 768px) {
             svg {
-                max-height: 60vh;
+                max-height: 70vh;
             }
         }
     </style>
 </head>
 <body>
-    <div class="flower-container">
-        <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
-            <!-- Stem -->
-            <path id="stem" class="stem" d="M200 600 L200 400 Q190 350 200 300 Q210 250 200 200 Q190 150 200 100 Q210 50 200 0" stroke="#228B22" stroke-width="8" fill="none" stroke-linecap="round" />
+    <div class="bouquet-container">
+        <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+            <!-- Flower 1 (Left) -->
+            <g id="flower1">
+                <!-- Stem -->
+                <path class="stem" d="M150 700 L150 500 Q140 450 150 400 Q160 350 150 300 Q140 250 150 200 Q160 150 150 100 Q140 50 150 0" stroke="#228B22" stroke-width="6" fill="none" stroke-linecap="round" />
+                <!-- Leaves -->
+                <ellipse cx="130" cy="550" rx="25" ry="12" fill="url(#leafGradient)" transform="rotate(-25 130 550)" />
+                <ellipse cx="170" cy="450" rx="20" ry="10" fill="url(#leafGradient)" transform="rotate(20 170 450)" />
+                <!-- Bud -->
+                <ellipse class="bud" cx="150" cy="100" rx="18" ry="35" fill="url(#budGradient)" />
+                <!-- Petals -->
+                <path class="petal" d="M150 100 Q130 80 110 100 Q90 120 110 140 Q130 160 150 140 Q170 120 150 100" fill="url(#petalGradient1)" />
+                <path class="petal" d="M150 100 Q170 80 190 100 Q210 120 190 140 Q170 160 150 140 Q130 120 150 100" fill="url(#petalGradient1)" />
+                <path class="petal" d="M150 100 Q120 70 90 100 Q60 130 90 160 Q120 190 150 160 Q180 130 150 100" fill="url(#petalGradient1)" />
+                <path class="petal" d="M150 100 Q180 70 210 100 Q240 130 210 160 Q180 190 150 160 Q120 130 150 100" fill="url(#petalGradient1)" />
+                <path class="petal" d="M150 100 Q110 60 70 100 Q30 140 70 180 Q110 220 150 180 Q190 140 150 100" fill="url(#petalGradient1)" />
+                <path class="petal" d="M150 100 Q190 60 230 100 Q270 140 230 180 Q190 220 150 180 Q110 140 150 100" fill="url(#petalGradient1)" />
+                <!-- Center -->
+                <circle cx="150" cy="100" r="12" fill="url(#centerGradient)" />
+            </g>
 
-            <!-- Leaves -->
-            <ellipse cx="180" cy="450" rx="30" ry="15" fill="url(#leafGradient)" transform="rotate(-20 180 450)" />
-            <ellipse cx="220" cy="350" rx="25" ry="12" fill="url(#leafGradient)" transform="rotate(15 220 350)" />
+            <!-- Flower 2 (Center) -->
+            <g id="flower2">
+                <!-- Stem -->
+                <path class="stem" d="M300 700 L300 500 Q290 450 300 400 Q310 350 300 300 Q290 250 300 200 Q310 150 300 100 Q290 50 300 0" stroke="#228B22" stroke-width="6" fill="none" stroke-linecap="round" />
+                <!-- Leaves -->
+                <ellipse cx="280" cy="550" rx="25" ry="12" fill="url(#leafGradient)" transform="rotate(-20 280 550)" />
+                <ellipse cx="320" cy="450" rx="20" ry="10" fill="url(#leafGradient)" transform="rotate(15 320 450)" />
+                <!-- Bud -->
+                <ellipse class="bud" cx="300" cy="100" rx="18" ry="35" fill="url(#budGradient)" />
+                <!-- Petals -->
+                <path class="petal" d="M300 100 Q280 80 260 100 Q240 120 260 140 Q280 160 300 140 Q320 120 300 100" fill="url(#petalGradient2)" />
+                <path class="petal" d="M300 100 Q320 80 340 100 Q360 120 340 140 Q320 160 300 140 Q280 120 300 100" fill="url(#petalGradient2)" />
+                <path class="petal" d="M300 100 Q270 70 240 100 Q210 130 240 160 Q270 190 300 160 Q330 130 300 100" fill="url(#petalGradient2)" />
+                <path class="petal" d="M300 100 Q330 70 360 100 Q390 130 360 160 Q330 190 300 160 Q270 130 300 100" fill="url(#petalGradient2)" />
+                <path class="petal" d="M300 100 Q260 60 220 100 Q180 140 220 180 Q260 220 300 180 Q340 140 300 100" fill="url(#petalGradient2)" />
+                <path class="petal" d="M300 100 Q340 60 380 100 Q420 140 380 180 Q340 220 300 180 Q260 140 300 100" fill="url(#petalGradient2)" />
+                <!-- Center -->
+                <circle cx="300" cy="100" r="12" fill="url(#centerGradient)" />
+            </g>
 
-            <!-- Bud -->
-            <ellipse id="bud" class="bud" cx="200" cy="100" rx="20" ry="40" fill="url(#budGradient)" />
-
-            <!-- Petals (6 petals for a lily) -->
-            <path id="petal1" class="petal" d="M200 100 Q180 80 160 100 Q140 120 160 140 Q180 160 200 140 Q220 120 200 100" fill="url(#petalGradient)" />
-            <path id="petal2" class="petal" d="M200 100 Q220 80 240 100 Q260 120 240 140 Q220 160 200 140 Q180 120 200 100" fill="url(#petalGradient)" />
-            <path id="petal3" class="petal" d="M200 100 Q170 70 140 100 Q110 130 140 160 Q170 190 200 160 Q230 130 200 100" fill="url(#petalGradient)" />
-            <path id="petal4" class="petal" d="M200 100 Q230 70 260 100 Q290 130 260 160 Q230 190 200 160 Q170 130 200 100" fill="url(#petalGradient)" />
-            <path id="petal5" class="petal" d="M200 100 Q160 60 120 100 Q80 140 120 180 Q160 220 200 180 Q240 140 200 100" fill="url(#petalGradient)" />
-            <path id="petal6" class="petal" d="M200 100 Q240 60 280 100 Q320 140 280 180 Q240 220 200 180 Q160 140 200 100" fill="url(#petalGradient)" />
-
-            <!-- Center of the flower -->
-            <circle cx="200" cy="100" r="15" fill="url(#centerGradient)" />
+            <!-- Flower 3 (Right) -->
+            <g id="flower3">
+                <!-- Stem -->
+                <path class="stem" d="M450 700 L450 500 Q440 450 450 400 Q460 350 450 300 Q440 250 450 200 Q460 150 450 100 Q440 50 450 0" stroke="#228B22" stroke-width="6" fill="none" stroke-linecap="round" />
+                <!-- Leaves -->
+                <ellipse cx="430" cy="550" rx="25" ry="12" fill="url(#leafGradient)" transform="rotate(-15 430 550)" />
+                <ellipse cx="470" cy="450" rx="20" ry="10" fill="url(#leafGradient)" transform="rotate(25 470 450)" />
+                <!-- Bud -->
+                <ellipse class="bud" cx="450" cy="100" rx="18" ry="35" fill="url(#budGradient)" />
+                <!-- Petals -->
+                <path class="petal" d="M450 100 Q430 80 410 100 Q390 120 410 140 Q430 160 450 140 Q470 120 450 100" fill="url(#petalGradient3)" />
+                <path class="petal" d="M450 100 Q470 80 490 100 Q510 120 490 140 Q470 160 450 140 Q430 120 450 100" fill="url(#petalGradient3)" />
+                <path class="petal" d="M450 100 Q420 70 390 100 Q360 130 390 160 Q420 190 450 160 Q480 130 450 100" fill="url(#petalGradient3)" />
+                <path class="petal" d="M450 100 Q480 70 510 100 Q540 130 510 160 Q480 190 450 160 Q420 130 450 100" fill="url(#petalGradient3)" />
+                <path class="petal" d="M450 100 Q410 60 370 100 Q330 140 370 180 Q410 220 450 180 Q490 140 450 100" fill="url(#petalGradient3)" />
+                <path class="petal" d="M450 100 Q490 60 530 100 Q570 140 530 180 Q490 220 450 180 Q410 140 450 100" fill="url(#petalGradient3)" />
+                <!-- Center -->
+                <circle cx="450" cy="100" r="12" fill="url(#centerGradient)" />
+            </g>
 
             <!-- Gradients for realism -->
             <defs>
-                <linearGradient id="petalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="petalGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFFACD;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FFDAB9;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFE4B5;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="petalGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#F0E68C;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FFE4B5;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFF8DC;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="petalGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" style="stop-color:#FFFACD;stop-opacity:1" />
                     <stop offset="50%" style="stop-color:#FFDAB9;stop-opacity:1" />
                     <stop offset="100%" style="stop-color:#FFE4B5;stop-opacity:1" />
@@ -127,37 +176,44 @@
     </div>
 
     <script>
-        // JavaScript to control the progressive blooming animation
+        // JavaScript to control the progressive blooming animation for the bouquet
         document.addEventListener('DOMContentLoaded', function() {
-            const stem = document.getElementById('stem');
-            const bud = document.getElementById('bud');
-            const petals = document.querySelectorAll('.petal');
+            const flowers = [
+                { stem: document.querySelector('#flower1 .stem'), bud: document.querySelector('#flower1 .bud'), petals: document.querySelectorAll('#flower1 .petal') },
+                { stem: document.querySelector('#flower2 .stem'), bud: document.querySelector('#flower2 .bud'), petals: document.querySelectorAll('#flower2 .petal') },
+                { stem: document.querySelector('#flower3 .stem'), bud: document.querySelector('#flower3 .bud'), petals: document.querySelectorAll('#flower3 .petal') }
+            ];
             const svg = document.querySelector('svg');
 
-            // Step 1: Grow the stem
-            setTimeout(() => {
-                stem.classList.add('stem-grown'); // Custom class to trigger growth
-                stem.style.transform = 'scaleY(1)';
-            }, 500);
+            // Animate each flower in sequence
+            flowers.forEach((flower, flowerIndex) => {
+                const delay = flowerIndex * 3000; // Stagger flowers by 3 seconds
 
-            // Step 2: Show the bud
-            setTimeout(() => {
-                bud.style.opacity = '1';
-                bud.style.transform = 'scale(1)';
-            }, 2500);
-
-            // Step 3: Open petals one by one
-            petals.forEach((petal, index) => {
+                // Step 1: Grow the stem
                 setTimeout(() => {
-                    petal.style.opacity = '1';
-                    petal.style.transform = 'rotateY(0deg) scale(1)';
-                }, 4000 + index * 500); // Staggered opening
+                    flower.stem.style.transform = 'scaleY(1)';
+                }, delay + 500);
+
+                // Step 2: Show the bud
+                setTimeout(() => {
+                    flower.bud.style.opacity = '1';
+                    flower.bud.style.transform = 'scale(1)';
+                }, delay + 2500);
+
+                // Step 3: Open petals one by one
+                flower.petals.forEach((petal, index) => {
+                    setTimeout(() => {
+                        petal.style.opacity = '1';
+                        petal.style.transform = 'rotateY(0deg) scale(1)';
+                    }, delay + 4000 + index * 500); // Staggered opening
+                });
             });
 
-            // Step 4: Once fully bloomed, add floating animation
+            // Step 4: Once all fully bloomed, add floating animation
+            const totalDelay = flowers.length * 3000 + 4000 + 6 * 500 + 1000; // Approximate total time
             setTimeout(() => {
                 svg.classList.add('floating');
-            }, 4000 + petals.length * 500 + 1000);
+            }, totalDelay);
         });
     </script>
 </body>
