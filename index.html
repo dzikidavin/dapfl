@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Lily</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Soft pastel background for elegance */
+            background: linear-gradient(135deg, #e8f4f8 0%, #f5e6e8 100%);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container for the SVG to make it responsive */
+        .flower-container {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SVG styles */
+        svg {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); /* Subtle glow effect */
+        }
+
+        /* Initial states for animation */
+        .stem {
+            transform-origin: bottom;
+            transform: scaleY(0);
+            transition: transform 2s ease-in-out;
+        }
+
+        .bud {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+
+        .petal {
+            transform-origin: bottom center;
+            transform: rotateY(90deg) scale(0.8);
+            opacity: 0;
+            transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
+        }
+
+        /* Floating animation for the whole flower once bloomed */
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            svg {
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flower-container">
+        <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stem -->
+            <path id="stem" class="stem" d="M200 600 L200 400 Q190 350 200 300 Q210 250 200 200 Q190 150 200 100 Q210 50 200 0" stroke="#228B22" stroke-width="8" fill="none" stroke-linecap="round" />
+
+            <!-- Leaves -->
+            <ellipse cx="180" cy="450" rx="30" ry="15" fill="url(#leafGradient)" transform="rotate(-20 180 450)" />
+            <ellipse cx="220" cy="350" rx="25" ry="12" fill="url(#leafGradient)" transform="rotate(15 220 350)" />
+
+            <!-- Bud -->
+            <ellipse id="bud" class="bud" cx="200" cy="100" rx="20" ry="40" fill="url(#budGradient)" />
+
+            <!-- Petals (6 petals for a lily) -->
+            <path id="petal1" class="petal" d="M200 100 Q180 80 160 100 Q140 120 160 140 Q180 160 200 140 Q220 120 200 100" fill="url(#petalGradient)" />
+            <path id="petal2" class="petal" d="M200 100 Q220 80 240 100 Q260 120 240 140 Q220 160 200 140 Q180 120 200 100" fill="url(#petalGradient)" />
+            <path id="petal3" class="petal" d="M200 100 Q170 70 140 100 Q110 130 140 160 Q170 190 200 160 Q230 130 200 100" fill="url(#petalGradient)" />
+            <path id="petal4" class="petal" d="M200 100 Q230 70 260 100 Q290 130 260 160 Q230 190 200 160 Q170 130 200 100" fill="url(#petalGradient)" />
+            <path id="petal5" class="petal" d="M200 100 Q160 60 120 100 Q80 140 120 180 Q160 220 200 180 Q240 140 200 100" fill="url(#petalGradient)" />
+            <path id="petal6" class="petal" d="M200 100 Q240 60 280 100 Q320 140 280 180 Q240 220 200 180 Q160 140 200 100" fill="url(#petalGradient)" />
+
+            <!-- Center of the flower -->
+            <circle cx="200" cy="100" r="15" fill="url(#centerGradient)" />
+
+            <!-- Gradients for realism -->
+            <defs>
+                <linearGradient id="petalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFFACD;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FFDAB9;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFE4B5;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="budGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#A0522D;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="leafGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#32CD32;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#228B22;stop-opacity:1" />
+                </linearGradient>
+                <radialGradient id="centerGradient" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <script>
+        // JavaScript to control the progressive blooming animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const stem = document.getElementById('stem');
+            const bud = document.getElementById('bud');
+            const petals = document.querySelectorAll('.petal');
+            const svg = document.querySelector('svg');
+
+            // Step 1: Grow the stem
+            setTimeout(() => {
+                stem.classList.add('stem-grown'); // Custom class to trigger growth
+                stem.style.transform = 'scaleY(1)';
+            }, 500);
+
+            // Step 2: Show the bud
+            setTimeout(() => {
+                bud.style.opacity = '1';
+                bud.style.transform = 'scale(1)';
+            }, 2500);
+
+            // Step 3: Open petals one by one
+            petals.forEach((petal, index) => {
+                setTimeout(() => {
+                    petal.style.opacity = '1';
+                    petal.style.transform = 'rotateY(0deg) scale(1)';
+                }, 4000 + index * 500); // Staggered opening
+            });
+
+            // Step 4: Once fully bloomed, add floating animation
+            setTimeout(() => {
+                svg.classList.add('floating');
+            }, 4000 + petals.length * 500 + 1000);
+        });
+    </script>
+</body>
+</html>
